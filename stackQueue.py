@@ -546,6 +546,39 @@ def nextGreaterelement(nums1, nums2):
 
 # T : O(m + n)
 
+'LC 503'
+'Next Greater Element II'
+
+def nextGreaterElementII(nums):
+    n = len(nums)
+    arr = [-1] * n
+
+    for i in range(n):
+        for j in range(i + 1, i + n):
+            if nums[j % n] > nums[i]:
+                arr[i] = nums[j % n]
+                break
+    return arr
+
+# T : O(n ^ 2)
+
+def nextGreaterelementII(nums):
+    n = len(nums)
+    stack = []
+    arr = [-1] * n
+
+    for i in range(2 * n):
+
+        while stack and nums[i % n] > stack[-1][0]:
+            num, idx = stack.pop()
+            arr[idx] = nums[i % n]
+
+        if i < n:
+            stack.append((nums[i % n], i % n))
+
+    return arr
+
+# T : O(n)
 
 
 
