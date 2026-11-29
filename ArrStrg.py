@@ -1763,6 +1763,38 @@ def minSubarrayLen(nums, target):
             L += 1
     return res if res != float('inf') else 0
 
+'LC 1004'
+'Max Consecutive Ones III'
+
+'Brute Force'
+def longestOnes(nums, k):
+    ans = 0
+    for i in range(len(nums)):
+        cnt = 0
+        for j in range(i, len(nums)):
+            if nums[j] == 0:
+                cnt += 1
+            if cnt <= k:
+                length = j - i + 1
+            else:
+                break
+            ans = max(ans, length)
+    return ans
+
+'Sliding window'
+def LongestOnes(nums, k):
+    L = 0
+    cnt, ans = 0, 0
+    for R in range(len(nums)):
+        if nums[R] == 0:
+            cnt += 1
+        while cnt > k:
+            if nums[L] == 0:
+                cnt -= 1
+            L += 1
+        ans = max(ans, R - L + 1)
+    return ans
+
 
 
 
