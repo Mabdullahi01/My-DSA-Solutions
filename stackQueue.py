@@ -581,7 +581,22 @@ def nextGreaterelementII(nums):
 # T : O(n)
 
 
+'LC 901'
+'Online stock Span'
 
+class StockSpanner:
+    def __init__(self):
+        self.stack = []
+
+    def next(self, price: int) -> int:
+        currSpan = 1
+        while self.stack and self.stack[-1][0] <= price:
+            p, span = self.stack.pop()
+            currSpan += span
+        self.stack.append((price, currSpan))
+        return currSpan
+
+# T : O(n)
 
 
 
