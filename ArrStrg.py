@@ -1825,7 +1825,33 @@ def LongestSubarrayOnes(nums):
     return res
 
 
+'713'
+'Subarray Product Less Than k'
+'Brute Force'
+def numSubarrayProductLessThanK(nums, k):
+    res = 0
+    for i in range(len(nums)):
+        prod = 1
+        for j in range(i, len(nums)):
+            prod *= nums[j]
+            if prod >= k:
+                break
+            res += 1
+    return res
 
+'Sliding window'
+def numSubarrayProductLessThank(nums, k):
+    if k <= 1:
+        return 0
+    product = 1
+    L, res = 0, 0
+    for R in range(len(nums)):
+        product *= nums[R]
+        while product >= k:
+            product //= nums[L]
+            L += 1
+        res += R - L + 1
+    return res
 
 
 
