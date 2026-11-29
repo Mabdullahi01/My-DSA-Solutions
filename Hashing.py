@@ -1060,5 +1060,35 @@ def goodPairs(nums):
         dic[num] = dic.get(num, 0) + 1
     return count
 
+'LC 2024'
+'Maximize the confusion of an exam'
+ # T T F F T k = 1
+'Brute Force'
+def maxConsecitiveAnswers(answerKey, k):
+    ans = 0
+    for i in range(len(answerKey)):
+        cnt = {}
+        for j in range(i, len(answerKey)):
+            cnt[answerKey[j]] = cnt.get(answerKey[j], 0) + 1
+            if j - i + 1 - max(cnt.values()) <= k:
+                ans = max(ans, j - i + 1 )
+            else:
+                break
+    return ans
+
+'Sliding window with Hashmap'
+def maxConsecutiveAnswers(answerKey, k):
+    cnt = {}
+    L, res = 0, 0
+    maxF = 0
+    for R in range(len(answerKey)):
+        cnt[answerKey[R]] = cnt.get(answerKey[R], 0) + 1
+        maxF = max(maxF, cnt[answerKey[R]])
+        while (R - L + 1) - maxF > k:
+            cnt[answerKey[L]] -= 1
+            L += 1
+        res = max(res, R - L + 1)
+    return res
+
 
 
