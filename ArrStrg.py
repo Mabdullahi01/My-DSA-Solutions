@@ -1602,6 +1602,27 @@ def numberOfSubarrays(nums, k):
     return res
 
 
+def numberOfNiceSubarrays(nums, k):
+    # exactly k = atMost k - atMost (k - 1)
+
+    def atMost(k):
+        odd = 0
+        L = 0
+        res = 0
+        for R in range(len(nums)):
+            if nums[R] % 2:
+                odd += 1
+
+            while odd > k:
+                if nums[L] % 2:
+                    odd -= 1
+                L += 1
+
+            res += R - L + 1
+        return res
+
+    return atMost(k) - atMost(k - 1)
+
 'LC 992'
 'Subarrays with K different Integers'
 # nums = [1,2,1,2,3], k = 2
