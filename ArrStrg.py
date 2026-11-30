@@ -1572,6 +1572,7 @@ def trap(height):
 'LC 1248'
 'Count Number of Nice Subarrays'
 
+'3 Pointer Technique'
 def numberOfSubarrays(nums, k):
 
     # 2 2 1 1 2 1 2
@@ -1601,7 +1602,7 @@ def numberOfSubarrays(nums, k):
             res += (M - L + 1)
     return res
 
-
+'At most Method'
 def numberOfNiceSubarrays(nums, k):
     # exactly k = atMost k - atMost (k - 1)
 
@@ -1627,6 +1628,7 @@ def numberOfNiceSubarrays(nums, k):
 'Subarrays with K different Integers'
 # nums = [1,2,1,2,3], k = 2
 
+'3 Pointer Technique'
 def subArrayswithKDistinct(nums, k):
     L, M = 0, 0
     res = 0
@@ -1650,6 +1652,27 @@ def subArrayswithKDistinct(nums, k):
         if len(count) == k:
             res += (M - L + 1)
     return res
+
+'At Most Technique, Using two pass'
+
+def subArraysWithKDistinct(nums, k):
+    def atMost(k):
+        numMap = {}
+        L, res = 0, 0
+        for R in range(len(nums)):
+            numMap[nums[R]] = numMap.get(nums[R], 0) + 1
+
+            while len(numMap) > k:
+                numMap[nums[L]] -= 1
+                if numMap[nums[L]] == 0:
+                    del numMap[nums[L]]
+                L += 1
+
+            res += R - L + 1
+        return res
+
+    return atMost(k) - atMost(k - 1)
+
 
 'LC 438'
 'Find all anagrams in a string'
