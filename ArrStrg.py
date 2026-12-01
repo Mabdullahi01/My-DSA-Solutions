@@ -366,58 +366,60 @@ def check_for_target(nums, target):
 '''Prefix sum'''
 #Sum of subarray from i to j, is prefix[j] - prefix[i - 1] or prefix[j] - prefix[i] + nums[i]
 
-'''Given an integer array nums, an array queries where queries[i] = [x, y] and an integer limit, return a boolean array that represents the answer to each query. A query is true if the sum of the subarray from x to y is less than limit, or false otherwise.'''
+'''Given an integer array nums, an array queries where queries[i] = [x, y] and an integer limit, 
+return a boolean array that represents the answer to each query. A query is true if the sum of the subarray from x to y is less than limit, or 
+false otherwise.'''
 
-# def answer_queries(nums, queries, limit):
-#     prefix = [nums[0]]
-#
-#     for i in range(1, len(nums)):
-#         prefix.append(nums[i] + prefix[-1])
-#
-#     ans = []
-#     for x, y in queries:
-#         curr = prefix[y] - prefix[x - 1]
-#         ans.append(curr < limit)
-#     return ans
-#
+def answer_queries(nums, queries, limit):
+    prefix = [nums[0]]
+
+    for i in range(1, len(nums)):
+        prefix.append(nums[i] + prefix[-1])
+
+    ans = []
+    for x, y in queries:
+        curr = prefix[y] - prefix[x - 1]
+        ans.append(curr < limit)
+    return ans
+
 # print(answer_queries([1, 6, 3, 2, 7, 2], [[0, 3], [2, 5], [2, 4]], 13 ))
 
 # Time : O(n+m) where n is the length of nums and m is the queries length
 # Space : O(n) space for building the prefix sum, My question, What of the space for building the ans array?
 
-'''Given an integer array nums, find the number of ways to split the array into two parts so that the first section has a sum greater than or equal to the sum of the second section. The second section should have at least one number.'''
+'''Given an integer array nums, find the number of ways to split the array into two parts so that the first section has a sum greater than or equal to the sum of the second section. 
+The second section should have at least one number.'''
 # nums = [10, 4, -8, 7]
-# def waysToSplitArray(nums):
-#     prefix = [nums[0]]
-#     n = len(nums)
-#     for i in range(1, n):
-#         prefix.append(nums[i] + prefix[-1])
-#     ans = 0
-#     for i in range(n - 1):
-#         left_section = prefix[i]
-#         right_section = prefix[-1] - prefix[i]
-#         if left_section >= right_section:
-#             ans += 1
-#     return ans
+def waysToSplitArray(nums):
+    prefix = [nums[0]]
+    n = len(nums)
+    for i in range(1, n):
+        prefix.append(nums[i] + prefix[-1])
+    ans = 0
+    for i in range(n - 1):
+        left_section = prefix[i]
+        right_section = prefix[-1] - prefix[i]
+        if left_section >= right_section:
+            ans += 1
+    return ans
 # Time : O(n)
 # Space: O(n)
 #
-# def waysToSplitArray(nums):
-#     left_section = 0
-#     total = sum(nums)
-#     ans = 0
-#
-#     for i in range( len(nums) - 1):
-#         left_section += nums[i]
-#         right_section = total - left_section
-#         if left_section >= right_section:
-#             ans += 1
-#     return ans
+def waysToSplitArray(nums):
+    left_section = 0
+    total = sum(nums)
+    ans = 0
+
+    for i in range( len(nums) - 1):
+        left_section += nums[i]
+        right_section = total - left_section
+        if left_section >= right_section:
+            ans += 1
+    return ans
 # Time : O(n)
 # Space: O(1)
 
 '''Given an array nums. We define a running sum of an array as runningSum[i] = sum(nums[0]…nums[i]).
-
 Return the running sum of nums.'''
 
 # def runningSum(nums):
@@ -429,9 +431,7 @@ Return the running sum of nums.'''
 
 
 '''Given an array of integers nums, you start with an initial positive value startValue.
-
 In each iteration, you calculate the step by step sum of startValue plus elements in nums (from left to right).
-
 Return the minimum positive value of startValue such that the step by step sum is never less than 1.
 
 '''
@@ -1574,7 +1574,7 @@ def trap(height):
 
 '3 Pointer Technique'
 def numberOfSubarrays(nums, k):
-
+    # k = 2
     # 2 2 1 1 2 1 2
     # L   M       R
     # M
@@ -1590,10 +1590,10 @@ def numberOfSubarrays(nums, k):
 
         #shrink window while odd > k
         while odd > k:
-            if nums[L] % 2:
+            if nums[M] % 2:
                 odd -= 1
-            L += 1
-            M = L
+            M += 1
+            L = M
 
         #record number of subarrays using the mid pointer
         if odd == k:
@@ -1627,6 +1627,21 @@ def numberOfNiceSubarrays(nums, k):
 'LC 992'
 'Subarrays with K different Integers'
 # nums = [1,2,1,2,3], k = 2
+
+'Brute Force'
+def subArraywithKDistinct(nums, k):
+    res = 0
+    for i in range(len(nums)):
+        distinct = set()
+        for j in range(i, len(nums)):
+
+            distinct.add(nums[j])
+            if len(distinct) > k:
+                break
+            if len(distinct) == k:
+                res += 1
+    return res
+
 
 '3 Pointer Technique'
 def subArrayswithKDistinct(nums, k):
@@ -1672,6 +1687,7 @@ def subArraysWithKDistinct(nums, k):
         return res
 
     return atMost(k) - atMost(k - 1)
+
 
 
 'LC 438'
@@ -1896,6 +1912,67 @@ def numSubarrayProductLessThank(nums, k):
             L += 1
         res += R - L + 1
     return res
+
+'Prefix Sums Revision'
+
+# nums = [1, 6, 3, 2, 7, 2], queries = [[0, 3], [2, 5], [2, 4]], and limit = 13
+# prefixSum = [1, 7, 10, 12, 19, 21]
+'Brute force'
+def query(nums, queries, limit):
+    res = []
+
+    for i, j in queries:
+        currSum = 0
+
+        for k in range(i, j + 1):
+            currSum += nums[k]
+
+        res.append(currSum < limit)
+
+    return res
+
+'prefix sum'
+def query(nums, queries, limit):
+    res = []
+
+    prefix = [nums[0]]
+    for i in range(1, len(nums)):
+        prefix.append(nums[i] + prefix[-1])
+
+    for i, j in queries:
+        res.append((prefix[j] - prefix[i - 1]) < limit)
+    return res
+
+'LC 2270'
+'Ways to split Array'
+
+'prefix sum'
+def waysTosplitArray(nums):
+    prefix = [nums[0]]
+
+    for i in range(1, len(nums)):
+        prefix.append(nums[i] + prefix[-1])
+
+    res = 0
+    j = len(prefix)
+    for i in range(j - 1):
+        if prefix[i] >= (prefix[-1] - prefix[i]):
+            res += 1
+    return res
+
+'O(1) space solution'
+
+def waysTosplitArray(nums):
+    total = sum(nums)
+    n = len(nums)
+    currSum = 0
+    ans = 0
+    for i in range(n - 1):
+        currSum += nums[i]
+        if currSum >= total - currSum:
+            ans += 1
+    return ans
+
 
 
 
