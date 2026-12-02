@@ -422,11 +422,11 @@ def waysToSplitArray(nums):
 '''Given an array nums. We define a running sum of an array as runningSum[i] = sum(nums[0]…nums[i]).
 Return the running sum of nums.'''
 
-# def runningSum(nums):
-#     running = [nums[0]]
-#     for i in range(1, len(nums)):
-#         running.append(nums[i] + running[-1])
-#     return running
+def runningSum(nums):
+    running = [nums[0]]
+    for i in range(1, len(nums)):
+        running.append(nums[i] + running[-1])
+    return running
 # print(runningSum([3,1,2,10,1]))
 
 
@@ -530,25 +530,23 @@ Return the minimum positive value of startValue such that the step by step sum i
 '''Given a string s, reverse the order of characters in each word within a sentence while still preserving whitespace and initial word order.'''
 #s = "Let's take LeetCode contest"
 
-# def reverseWords(s):
-#     newstart = -1
-#     ch_array = list(s)
-#     n = len(s)
-#
-#     for i in range(n + 1):
-#         if i == n or s[i] == " ":
-#             start = newstart + 1
-#             end = i - 1
-#
-#             while start < end:
-#                 ch_array[start], ch_array[end] = ch_array[end], ch_array[start]
-#                 start += 1
-#                 end -= 1
-#             newstart = i
-#     return "".join(ch_array)
-#
-# s = "Let's take LeetCode contest"
-# print(reverseWords(s))
+def reverseWords(s):
+    newstart = -1
+    ch_array = list(s)
+    n = len(s)
+
+    for i in range(n + 1):
+        if i == n or s[i] == " ":
+            start = newstart + 1
+            end = i - 1
+
+            while start < end:
+                ch_array[start], ch_array[end] = ch_array[end], ch_array[start]
+                start += 1
+                end -= 1
+            newstart = i
+    return "".join(ch_array)
+#s = "Let's take LeetCode contest"
 
 #Bonus Problem
 # Reverse Only Letters
@@ -1973,6 +1971,38 @@ def waysTosplitArray(nums):
             ans += 1
     return ans
 
+
+'Amazon OA'
+'Maximum Number of Subject passed'
+
+# Input:
+# answered = [3, 5, 2, 7]
+# needed = [5, 6, 4, 6]
+# q = 3
+# Output: 3
+
+# answered - needed = maximized 7 - 6
+# min array [ 2, 1, 2, -1] sorted = [-1, 1, 2, 2]
+
+
+def maxSubjectPassed(answered, needed, q):
+    ans = 0
+    n = len(answered)
+    arr = []
+    for i in range(n):
+        arr.append(needed[i] - answered[i])
+
+    arr.sort()
+    for i in range(n):
+        if arr[i] <= 0:
+            ans += 1
+            continue
+        if q >= arr[i]:
+            q -= arr[i]
+            ans += 1
+        else:
+            break
+    return ans
 
 
 
