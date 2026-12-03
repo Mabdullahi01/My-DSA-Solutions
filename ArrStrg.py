@@ -2060,5 +2060,23 @@ def pivotIndex(nums):
         leftSum += nums[i]
     return -1
 
+'LC 1732'
+'Find highest altitude'
 
+
+def largestAltitude(gain):
+    altitude = [0]
+
+    for i in range(len(gain)):
+        altitude.append(altitude[-1] + gain[i])
+
+    return max(altitude)
+
+def largestAltitude(gain):
+    maxAltitude = 0
+    currAltitude = 0
+    for num in gain:
+        currAltitude += num
+        maxAltitude = max(maxAltitude, currAltitude)
+    return maxAltitude
 
