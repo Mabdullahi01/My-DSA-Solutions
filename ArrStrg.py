@@ -2032,5 +2032,33 @@ class NumArray:
         return self.prefix[right] - self.prefix[left] + self.nums[left]
 
 
+'LC 724'
+'Find Pivot Index'
+
+'prefix sum'
+def pivotIndex(nums):
+    prefix = [0]
+    for i in range(len(nums)):
+        prefix.append(prefix[-1] + nums[i])
+
+    for i in range(len(nums)):
+        leftSum = prefix[i]
+        rightSum = prefix[-1] - prefix[i + 1]
+        if leftSum == rightSum:
+            return i
+    return -1
+
+'O(1) space'
+
+def pivotIndex(nums):
+    total = sum(nums)
+    leftSum = 0
+    for i in range(len(nums)):
+        rightSum = total - leftSum - nums[i]
+        if leftSum == rightSum:
+            return i
+        leftSum += nums[i]
+    return -1
+
 
 
