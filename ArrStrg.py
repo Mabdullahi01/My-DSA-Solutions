@@ -2069,7 +2069,6 @@ def largestAltitude(gain):
 
     for i in range(len(gain)):
         altitude.append(altitude[-1] + gain[i])
-
     return max(altitude)
 
 def largestAltitude(gain):
@@ -2080,3 +2079,22 @@ def largestAltitude(gain):
         maxAltitude = max(maxAltitude, currAltitude)
     return maxAltitude
 
+'LC 1413'
+'Minimum value to get positive step by step sum'
+
+def minStartValue(nums):
+    minSF = float('inf')
+    currSum = 0
+    for num in nums:
+        currSum += num
+        minSF = min(minSF, currSum)
+    return max(1, 1 - minSF)
+
+def minStartValue(nums):
+    prefix = [nums[0]]
+    for i in range(1, len(nums)):
+        prefix.append(prefix[-1] + nums[i])
+
+    return max(1, 1 - min(prefix))
+
+''
