@@ -2097,4 +2097,34 @@ def minStartValue(nums):
 
     return max(1, 1 - min(prefix))
 
-''
+'LC 238'
+'Product of Array Except self'
+
+'Prefix product'
+def productExceptself(nums):
+    n = len(nums)
+    answer = [0] * n
+    Lproduct = [1]
+    Rproduct = [1] * n
+    for i in range(n - 1):
+        Lproduct.append(nums[i] * Lproduct[-1])
+    for i in range(n - 1, 0, -1):
+        Rproduct[i - 1] = nums[i] * Rproduct[i]
+
+    for i in range(n):
+        answer[i] = Lproduct[i] * Rproduct[i]
+    return answer
+
+'O(1) space solution with output array excluded'
+def productExceptslf(nums):
+    n = len(nums)
+    answer = [1]
+    for i in range(n - 1):
+        answer.append(nums[i] * answer[-1])
+
+    Rproduct = 1
+    for i in range(n - 1, -1, -1):
+        answer[i] *= Rproduct
+        Rproduct *= nums[i]
+    return answer
+
