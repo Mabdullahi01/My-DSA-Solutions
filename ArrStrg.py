@@ -2128,3 +2128,63 @@ def productExceptslf(nums):
         Rproduct *= nums[i]
     return answer
 
+'LC 304'
+'Range Sum Query 2D Immutable'
+
+'Brute Force, 0(RC) for Query'
+class NumMatrix:
+    def __init__(self, matrix):
+        self.matrix = matrix
+
+    def sumRegion(self, row1, col1, row2, col2):
+        total = 0
+        for r in range(row1, row2 + 1):
+            for c in range(col1, col2 + 1):
+                total += self.matrix[r][c]
+        return total
+
+'Row wise Prefix, 0(R) run time for Query'
+class NumMatrix:
+
+    def __init__(self, matrix):
+        self.prefix = []
+        R = len(matrix)
+        C = len(matrix[0])
+        for r in range(R):
+            arr = [0]
+            for c in range(C):
+                arr.append(arr[-1] + matrix[r][c])
+            self.prefix.append(arr)
+
+    def sumRegion(self, row1, col1, row2, col2):
+        total = 0
+        for r in range(row1, row2 + 1):
+            total += (self.prefix[r][col2 + 1] - self.prefix[r][col1])
+        return total
+
+'2D prefix,  0(1) run time for Query'
+
+class NumMatrix:
+
+    def __init__(self, matrix):
+        R = len(matrix)
+        C = len(matrix[0])
+
+        self.prefix = [[0] * (C + 1) for _ in range(R + 1)]
+
+        for r in range(R):
+            for c in range(C):
+                above = self.prefix[r][c + 1]
+                left = self.prefix[r + 1][c]
+                overlap = self.prefix[r][c]
+
+                self.prefix[r + 1][c + 1] = (
+                    above + left - overlap + matrix[r][c]
+                )
+    def sumRegion(self, row1, col1, row2, col2):
+        entire = self.prefix[row2 + 1][col2 + 1]
+        above = self.prefix[row1][col2 + 1]
+        left = self.prefix[row2 + 1][col1]
+        overlap = self.prefix[row1][col1]
+
+        return entire - above - left + overlap
