@@ -2218,3 +2218,64 @@ class NumMatrix:
         overlap = self.pref[row1][col1]
 
         return entire - top - left + overlap
+
+'LC 560'
+'Subarray sums equals k'
+
+'Brute force 0(n^2) time'
+def subarraySums(nums, k):
+    ans = 0
+    for i in range(len(nums)):
+        rSum = 0
+        for j in range(i, len(nums)):
+            rSum += nums[j]
+            if rSum == k:
+                ans += 1
+
+    return ans
+
+'Prefix array 0(n^2) time, worse space 0(n)'
+def subarraysums(nums, k):
+    prefix = [0]
+    ans = 0
+
+    for num in nums:
+        prefix.append(prefix[-1] + num)
+
+    for i in range(len(nums)):
+        for j in range(i, len(nums)):
+            if prefix[j + 1] - prefix[i] == k:
+                ans += 1
+    return ans
+
+'Optimal approach, hashmap with prefix sums, with two pass'
+def subArraySum(nums, k):
+    prefix = [0]
+    ans = 0
+
+    hashmap = {0: 1}
+    for num in nums:
+        prefix.append(prefix[-1] + num)
+
+    for j in range(1, len(prefix)):
+        num = prefix[j] - k
+        if num in hashmap:
+            ans += hashmap[num]
+        hashmap[prefix[j]] = hashmap.get(prefix[j], 0) + 1
+    return ans
+
+# T : O(n)
+'single pass'
+def subArraySums(nums, k):
+    ans = 0
+    prefixMap = {0: 1}
+    currSum = 0
+
+    for num in nums:
+        currSum += num
+        if currSum - k in prefixMap:
+            ans += prefixMap[currSum - k]
+        prefixMap[currSum] = prefixMap.get(currSum, 0) + 1
+    return ans
+
+# T : O(n)
