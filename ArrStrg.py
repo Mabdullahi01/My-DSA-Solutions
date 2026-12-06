@@ -2188,3 +2188,33 @@ class NumMatrix:
         overlap = self.prefix[row1][col1]
 
         return entire - above - left + overlap
+
+
+'2D prefix, my 0(1) solution'
+class NumMatrix:
+
+    def __init__(self, matrix):
+        R = len(matrix)
+        C = len(matrix[0])
+        # 0 0 0 0
+        # 0 1 2 3
+        # 0 4 5 6
+        # 0 7 8 9
+        self.pref = [[0] * (C + 1) for _ in range(R + 1)]
+        # 4 things original num, upper, left, overlap
+        for r in range(1, R + 1):
+            for c in range(1, C + 1):
+                num = matrix[r - 1][c - 1]
+                upper = self.pref[r - 1][c]
+                left = self.pref[r][c - 1]
+                overlap = self.pref[r - 1][c - 1]
+                self.pref[r][c] = num + upper + left - overlap
+
+    def sumRegion(self, row1, col1, row2, col2):
+        # region 1, 1, 2, 2
+        entire = self.pref[row2 + 1][col2 + 1]
+        top = self.pref[row1][col2 + 1]
+        left = self.pref[row2 + 1][col1]
+        overlap = self.pref[row1][col1]
+
+        return entire - top - left + overlap
