@@ -2279,3 +2279,59 @@ def subArraySums(nums, k):
     return ans
 
 # T : O(n)
+
+'LC 525'
+'Contiguos Array'
+
+'Brute Force'
+def contiguousArray(nums):
+    res = 0
+    for i in range(len(nums)):
+        zeros, ones = 0, 0
+        for j in range(i, len(nums)):
+            if nums[j] == 0:
+                zeros += 1
+            else:
+                ones += 1
+            if zeros == ones:
+                res = max(res, j - i + 1)
+    return res
+
+'with prefix array, two pass'
+def contiguous_Array(nums):
+    # nums =  0 0 1 0 1 1
+    # modified nums = -1, -1, 1, -1, 1, 1
+    # prefix sum = 0 -1 -2 -1 -2 -1 0
+    prefix = [0]
+    for num in nums:
+        # taking zeros as -1 and ones as 1
+        if num == 0:
+            prefix.append(prefix[-1] + (-1))
+        else:
+            prefix.append(prefix[-1] + num)
+
+    prefixMap = {0: 0} # initialize prefixmap with 0 from the prefix array and index 0
+    ans = 0
+    for i in range(1, len(prefix)):
+        if prefix[i] in prefixMap:
+            ans = max(ans, i - prefixMap[prefix[i]])
+        else:
+            prefixMap[prefix[i]] = i
+    return ans
+
+'keeping a running sum, single pass'
+
+def contiguous_arrays(nums):
+    prefixMap = {0: -1}
+    ans = 0
+    runningSum = 0
+    for i, num in enumerate(nums):
+        if num == 0:
+            runningSum -= 1
+        else:
+            runningSum += 1
+        if runningSum in prefixMap:
+            ans = max(ans, i - prefixMap[runningSum])
+        else:
+            prefixMap[runningSum] = i
+    return ans
