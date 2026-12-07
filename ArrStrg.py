@@ -2281,7 +2281,7 @@ def subArraySums(nums, k):
 # T : O(n)
 
 'LC 525'
-'Contiguos Array'
+'Contiguous Array'
 
 'Brute Force'
 def contiguousArray(nums):
@@ -2335,3 +2335,32 @@ def contiguous_arrays(nums):
         else:
             prefixMap[runningSum] = i
     return ans
+
+'LC 2848'
+'Points that intersect with cars'
+
+'Brute force'
+def numberOfpoints(nums):
+    numSet = set()
+    for i in range(len(nums)):
+        start, end = nums[i]
+        for j in range(start, end + 1):
+            numSet.add(j)
+    return len(numSet)
+
+'merge intervals'
+def numberOfPoints(nums):
+    nums = sorted(nums)
+    intervals = [nums[0]]
+
+    for i in range(1, len(nums)):
+        if intervals[-1][1] >= nums[i][0]:
+            intervals[-1][1] = max(intervals[-1][1], nums[i][1])
+        else:
+            intervals.append(nums[i])
+    ans = 0
+    for num in intervals:
+        ans += (num[1] - num[0] + 1)
+    return ans
+
+# T : O(n log n)
