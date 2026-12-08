@@ -2364,3 +2364,33 @@ def numberOfPoints(nums):
     return ans
 
 # T : O(n log n)
+
+'LC 930'
+'Binary Subarrays with Sum'
+
+'Brute Force'
+def numSubaraysWithSum(nums, goal):
+    res = 0
+    for i in range(len(nums)):
+        curr = 0
+        for j in range(i, len(nums)):
+            curr += nums[j]
+            if curr == goal:
+                res += 1
+            if curr > goal:
+                break
+    return res
+
+'Prefix sum with hashmap'
+def numSubarrayWithSum(nums, goal):
+    prefixMap = {0: 1}
+    ans = 0
+    currSum = 0
+
+    for num in nums:
+        currSum += num
+        prev = currSum - goal
+        if prev in prefixMap:
+            ans += prefixMap[prev]
+        prefixMap[currSum] = prefixMap.get(currSum, 0) + 1
+    return ans
