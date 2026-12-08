@@ -2394,3 +2394,59 @@ def numSubarrayWithSum(nums, goal):
             ans += prefixMap[prev]
         prefixMap[currSum] = prefixMap.get(currSum, 0) + 1
     return ans
+
+'LC 523'
+'Continuous Subarray Sum'
+
+'Brute Force'
+def checkSubarraysum(nums, k):
+    for i in range(len(nums)):
+        curr = nums[i]
+        for j in range(i + 1, len(nums)):
+            curr += nums[j]
+            if curr % k == 0:
+                return True
+    return False
+
+'PrefixSum array and Hashmap'
+
+def checkSubarraySum(nums, k):
+    prefixMap = {}
+    prefixSum = [0]
+
+    for num in nums:
+        prefixSum.append(prefixSum[-1] + num)
+
+    for i in range(len(prefixSum)):
+        num = prefixSum[i]
+        if num % k in prefixMap:
+            if (i - prefixMap[num % k]) > 1:
+                return True
+        else:
+            prefixMap[num % k] = i
+    return False
+
+'Running Sum with HashMap, single Pass'
+
+#             23, 2, 4, 6, 7  # k = 6
+    # prefixSum 0,23, 25,29,35,42
+    # remainder 0, 5, 1, 5, 5, 0
+
+    # when any two prefix sum have the same remainder (prefixSum % k), 
+    # it means sum of the subarray between them is divisible by k
+def checkSubarraySums(nums, k):
+    prefixMap = {0 : -1}
+    currSum = 0
+
+    for i, num in enumerate(nums):
+        currSum += num
+        remainder = currSum % k
+        if remainder in prefixMap:
+            if (i - prefixMap[remainder]) > 1:
+                return True
+        else:
+            prefixMap[remainder] = i
+    return False
+
+
+
