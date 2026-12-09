@@ -2449,4 +2449,33 @@ def checkSubarraySums(nums, k):
     return False
 
 
+'LC 974'
+'Subarray Sum divisible by k'
 
+def subarraysDivByK(nums, k):
+    # 4, 5, 0, -2, -3, 1  k = 5
+    ans = 0
+    for i in range(len(nums)):
+        curr = 0
+        for j in range(i, len(nums)):
+            curr += nums[j]
+            if curr % k == 0:
+                ans += 1
+    return ans
+
+def subarraysDivByk(nums, k):
+                #4, 5, 0, -2, -3, 1  k = 5
+    #sum         0  4, 9, 9, 7, 4, 5 
+    #remainder = 0, 4, 4, 4, 2, 4, 0
+
+    remainderMap = {0:1}
+    ans, curr = 0, 0
+    for num in nums:
+        curr += num
+        remainder = curr % k
+        if remainder in remainderMap:
+            ans += remainderMap[remainder]
+        remainderMap[remainder] = remainderMap.get(remainder, 0) + 1
+    return ans
+
+    
