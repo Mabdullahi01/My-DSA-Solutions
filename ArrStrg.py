@@ -1352,7 +1352,6 @@ def maxSlidingWindow(nums, k):
     return output
 
 
-
 #Time: O(n)
 #Space: O(k) deque stores at most k indices
 
@@ -2478,4 +2477,53 @@ def subarraysDivByk(nums, k):
         remainderMap[remainder] = remainderMap.get(remainder, 0) + 1
     return ans
 
-    
+'LC 239'
+'Maximum window Substring'
+
+def maxSlidingWindow(nums, k):
+    arr = []
+    for i in range(len(nums) - k + 1):
+        maxValue = float('-inf')
+        for j in range(i, i + k):
+            maxValue = max(maxValue, nums[j])
+        arr.append(maxValue)
+    return arr
+
+def maxslidingWindow(nums, k):
+    q = deque() # stores (num, index)
+    output = []
+
+    for index, num in enumerate(nums):
+        #Remove elements that are outside the current window
+        left = index - k + 1
+        while q and q[0][1] < left:
+            q.popleft()
+        #Remove candidates smaller than the current number
+        while q and num >= q[-1][0]:
+            q.pop()
+        #Add the current number and its index
+        q.append((num, index))
+        #Record the maximum once we have a complete window
+        if index >= k - 1:
+            output.append(q[0][0])
+
+    return output
+
+
+def maxSliding_Window(nums, k):
+    q = deque() # stores (num, index)
+    output = []
+    L, R = 0, 0
+
+    while R < len(nums):
+        while q and nums[R] > q[-1][0]:
+            q.pop()
+        while q and q[0][1] < L:
+            q.popleft()         
+
+        q.append((nums[R], R))
+        if R - L + 1 >= k:
+            output.append(q[0][0])
+            L += 1
+        R += 1
+    return output
