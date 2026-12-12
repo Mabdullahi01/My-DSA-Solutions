@@ -1114,6 +1114,21 @@ def numPairDivisibleBy60(time):
         remainderMap[remainder] = remainderMap.get(remainder, 0) + 1
     return ans
 
+'LC 2006'
+'Count Number of Pairs with absolute difference k'
+
+def countKdifference(nums, k):
+    # k >= 1
+    numMap = {}
+    ans = 0
+    for num in nums:
+        if num - k in numMap:
+            ans += numMap[num - k]
+        if num + k in numMap:
+            ans += numMap[(num + k)]
+        numMap[num] = numMap.get(num, 0) + 1
+    return ans
+
 
 
 
