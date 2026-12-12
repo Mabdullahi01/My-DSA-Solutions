@@ -1091,4 +1091,29 @@ def maxConsecutiveAnswers(answerKey, k):
     return res
 
 
+'LC 1010'
+'Pairs of Songs with Total Duration divisible by 60'
+
+'Brute Force'
+def numPairsDivisibleBy60(time):
+    ans = 0
+    for i in range(len(time)):
+        for j in range(i + 1, len(time)):
+            if (time[i] + time[j]) % 60 == 0:
+                ans += 1
+    return ans
+
+def numPairDivisibleBy60(time):
+    remainderMap = {}
+    ans = 0
+    for t in time:
+        remainder = t % 60
+        complement = (60 - remainder) % 60
+        if complement in remainderMap:
+            ans += remainderMap[complement]
+        remainderMap[remainder] = remainderMap.get(remainder, 0) + 1
+    return ans
+
+
+
 
