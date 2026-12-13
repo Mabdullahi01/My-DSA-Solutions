@@ -598,6 +598,50 @@ class StockSpanner:
 
 # T : O(n)
 
+'LC 1438'
+" Longest Continuous Subarray With Absolute Diff Less Than or Equal to Limit"
+
+'Brute Force'
+def longestSubarray(nums, limit):
+    ans = 0     
+    for i in range(len(nums)):
+        minVal = float('inf')
+        maxVal = float('-inf')  
+        for j in range(i, len(nums)):
+            minVal = min(minVal, nums[j])
+            maxVal = max(maxVal, nums[j])
+            if abs(maxVal - minVal) <= limit:
+                ans = max(ans, j - i + 1)
+            else:
+                break
+    return ans
+
+'Monotonic increasing/decreasing Queues'
+def LongestSubarray(nums, limit):
+    from collections import deque
+    minQ = deque() #monotonic increasing
+    maxQ = deque() #monotonic decreasing
+    L, res = 0, 0 
+    for R in range(len(nums)):
+        while minQ and nums[R] < minQ[-1]:
+            minQ.pop()
+        while maxQ and nums[R] > maxQ[-1]:
+            maxQ.pop()
+
+        minQ.append(nums[R])
+        maxQ.append(nums[R])
+
+        while maxQ[0] - minQ[0] > limit:
+            if nums[L] == minQ[0]:
+                minQ.popleft()
+            if nums[L] == maxQ[0]:
+                maxQ.popleft()
+            L += 1 
+
+        res = max(res, R - L + 1)
+    return res
+            
+
 
 
 
