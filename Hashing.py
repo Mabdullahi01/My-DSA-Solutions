@@ -1129,6 +1129,28 @@ def countKdifference(nums, k):
         numMap[num] = numMap.get(num, 0) + 1
     return ans
 
+'LC 2364'
+'Count Number of Bad Pairs'
+
+def countBadPairs(nums):
+    # nums       4, 1, 3, 3
+    # index.     0, 1, 2, 3
+    # j - i = nums[j] - nums[i]
+    # nums[j] - j = nums[i] - i
+    # difference 4, 0, 1, 0
+    numMap = {}
+    n = len(nums)
+    TotalPairs = (n * (n - 1)) // 2
+    goodPairs = 0
+    for i, num in enumerate(nums):
+        diff = num - i
+        if diff in numMap:
+            goodPairs += numMap[diff]
+        numMap[diff] = numMap.get(diff, 0) + 1
+    return TotalPairs - goodPairs
+
+
+
 
 
 
