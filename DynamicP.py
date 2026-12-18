@@ -341,9 +341,30 @@ def maxSubarray(nums):
         dp[i] = max(dp[i - 1] + nums[i], nums[i])
     return max(dp)
 
+'SnowFlake OA'
 
+'BandWidth Distribution'
+#Allocate bandwidth to API endpoints to maximize the number of requests served.
 
+# Total available bandwidth: totalBandwidth units
+# n API endpoints
+# Each endpoint requires bandwidth[i] units to function
+# Each endpoint expects to receive request[i] requests
 
+# Find the maximum total number of requests that can be served by optimally allocating bandwidth to different endpoints.'
+
+# bandwidth = [100, 500, 80, 25, 400]
+# request = [100, 1000, 120, 110, 100]
+# totalBandwidth = 200
+
+# Output: 230
+
+def getMaxRequests(bandwidth, request, totalBandwidth):
+    dp = [0] * (totalBandwidth + 1)
+    for bw, req in zip(bandwidth, request):
+        for c in range(totalBandwidth, bw - 1, -1):   # go backwards!
+            dp[c] = max(dp[c], dp[c - bw] + req)
+    return dp[totalBandwidth]
 
 
 
