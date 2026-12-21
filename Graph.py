@@ -480,6 +480,30 @@ def findRedundantConnection(edges):
 'NC 90'
 'Number of Connected Components in an Undirected Graph'
 
+'Using dfs'
+
+def countComponents(n, edges):
+    # {0:[1], 1: [0, 2], 2:[1], 3:[4], 4:[3]}
+    adjList = defaultdict(list)
+    for x, y in edges:
+        adjList[x].append(y)
+        adjList[y].append(x)
+
+    visited = set()
+    def dfs(n):
+        visited.add(n)
+        for j in adjList[n]:
+            if j not in visited:
+                dfs(j)
+
+    comp = 0
+    for i in range(n):
+        if i not in visited:
+            dfs(i)
+            comp += 1
+    return comp
+
+
 'With Union Find'
 
 def countComponent(n, edges):
@@ -515,6 +539,8 @@ def countComponent(n, edges):
     return res
 
 # T: O(n + m) n nodes and m edges
+
+
 
 'NC 91'
 'Graph Valid Tree'
@@ -821,6 +847,7 @@ def findCheapestPrice(n, flights, src, dst, K):
 
 
 
+'SnowFlake OA'
 
 
 
