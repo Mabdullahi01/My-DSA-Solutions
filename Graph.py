@@ -442,10 +442,10 @@ def findOrder(numCourses, prerequisites):
 'NC 89'
 'Redundant Connection'
 
-'Union Find'
+'Union Find by Size'
 def findRedundantConnection(edges):
     parent = [i for i in range(len(edges) + 1)]
-    rank = [1] * (len(edges) + 1)
+    size = [1] * (len(edges) + 1)
 
     def find(n):
         p = parent[n]
@@ -461,13 +461,13 @@ def findRedundantConnection(edges):
         if p1 == p2:
             return False
 
-        if rank[p1] > rank[p2]:
+        if size[p1] > size[p2]:
             parent[p2] = p1
-            rank[p1] += rank[p2]
+            size[p1] += size[p2]
 
         else:
             parent[p1] = p2
-            rank[p2] += rank[p1]
+            size[p2] += size[p1]
         return True
 
     for n1, n2 in edges:
@@ -504,11 +504,11 @@ def countComponents(n, edges):
     return comp
 
 
-'With Union Find'
+'With Union Find by Size'
 
 def countComponent(n, edges):
     parents = [i for i in range(n)]
-    rank = [1] * n
+    size = [1] * n
 
     def find(n1):
         p = parents[n1]
@@ -524,12 +524,12 @@ def countComponent(n, edges):
         if p1 == p2:
             return 0
 
-        if rank[p2] > rank[p1]:
+        if size[p2] > size[p1]:
             parents[p1] = p2
-            rank[p2] += rank[p1]
+            size[p2] += size[p1]
         else:
             parents[p2] = p1
-            rank[p1] += rank[p2]
+            size[p1] += size[p2]
 
         return 1
 
@@ -570,6 +570,44 @@ def validTree(n, edges):
     return dfs(0, -1) and n == len(visited)
 
 #T: O(V + E)
+
+
+'With Union Find by Rank'
+
+def validTree(n, edges):
+    if len(edges) != (n - 1):
+            return False
+            
+    parent = [ i for i in range(n)]
+    rank = [0] * n
+
+    def find(x):
+        p = parent[x]
+
+        while p != parent[p]:
+            parent[p] = parent[parent[p]]
+            p = parent[p]
+        return p
+
+    def union(n1, n2):
+        p1, p2 = find(n1), find(n2)
+
+        if p1 == p2:
+            return False
+
+        if rank[p1] > rank[p2]:
+            parent[p2] = p1
+        elif rank[p2] > rank[p1]:
+            parent[p1] = p2
+        else:
+            rank[p1] += 1
+            parent[p2] = p1
+        return True
+    
+    for n1, n2 in edges:
+        if not union(n1, n2):
+            return False
+    return True
 
 'NC 92'
 'Word Ladder'
