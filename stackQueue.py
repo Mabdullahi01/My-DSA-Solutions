@@ -640,7 +640,40 @@ def LongestSubarray(nums, limit):
 
         res = max(res, R - L + 1)
     return res
-            
+
+'LC 2762'
+
+def continuosSubarrays(nums):
+    # minQ increasing
+    # maxQ decreasing
+    # 5, 4, 2, 4
+    #max 4, 4
+    #min 2, 4
+    #res = 8
+    from collections import deque
+    
+    minQ = deque()
+    maxQ = deque()
+    L, res = 0, 0
+    for R in range(len(nums)):
+
+        while minQ and nums[R] < minQ[-1]:
+            minQ.pop()
+        while maxQ and nums[R] > maxQ[-1]:
+            maxQ.pop()
+
+        minQ.append(nums[R])
+        maxQ.append(nums[R])
+
+        while abs(maxQ[0] - minQ[0]) > 2:
+            if nums[L] == maxQ[0]:
+                maxQ.popleft()
+            if nums[L] == minQ[0]:
+                minQ.popleft()
+            L += 1
+        res += R - L + 1
+    return res
+
 
 
 
