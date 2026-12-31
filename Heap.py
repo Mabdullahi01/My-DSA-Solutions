@@ -537,6 +537,37 @@ class MedianFinder:
 
         return (-1 * self.small[0] + self.large[0]) / 2
 
+'LC 1834'
+'Single Threaded CPU'
+
+def getOrder(tasks):
+    if not tasks:
+        return []
+    heap, res = [], []
+
+    for i, task in enumerate(tasks):
+        task.append(i)
+    tasks.sort()
+    time = tasks[0][0]
+
+    idx = 0
+    while heap or idx < len(tasks):
+        
+        while idx < len(tasks) and time >= tasks[idx][0]:
+            heapq.heappush(heap, (tasks[idx][1], tasks[idx][2]))
+            idx += 1
+        if not heap:
+            time = tasks[idx][0]
+        else:
+            p, index = heapq.heappop(heap)
+            time += p
+            res.append(index)
+        
+    return res
+
+# Time : O( n log n)
+
+
 
 
 
