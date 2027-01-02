@@ -567,6 +567,38 @@ def getOrder(tasks):
 
 # Time : O( n log n)
 
+'LC 2402'
+'Meeting Room III'
+
+def mostBooked(n, meetings):
+    heap = [] # available
+    occupied = [] # (end time, room_number) Occupied
+    meetings.sort()
+    count = [0] * n
+
+    i = 0
+    for j in range(n):
+        heapq.heappush(heap, j)
+
+    while i < len(meetings):
+        
+        while occupied and occupied[0][0] <= meetings[i][0]:
+            end, roomNumber = heapq.heappop(occupied)
+            heapq.heappush(heap, roomNumber)
+
+        if not heap: # all rooms are occupied                
+            end, roomNumber = heapq.heappop(occupied)
+            duration = meetings[i][1] - meetings[i][0]  
+            heapq.heappush(occupied, (end + duration, roomNumber))
+            count[roomNumber] += 1
+                            
+        else:
+            room = heapq.heappop(heap)
+            heapq.heappush(occupied, (meetings[i][1], room))
+            count[room] += 1
+        i += 1
+    return count.index(max(count))
+
 
 
 
